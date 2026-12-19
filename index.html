@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://mc-heads.net data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.mcstatus.io https://meta.fabricmc.net https://piston-meta.mojang.com https://launchermeta.mojang.com https://libraries.minecraft.net https://resources.download.minecraft.net https://maven.fabricmc.net https://authserver.mojang.com https://api.minecraftservices.com https://login.microsoftonline.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0e0d0c">
+    <title>Cozy Client</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="titlebar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><img src="assets/cozy-client-icon.jpg" alt=""></div>
+          <span class="brand-name">COZY <b>CLIENT</b></span>
+        </div>
+        <nav class="top-navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-page="home" aria-current="page">Home</button>
+          <button class="nav-item" data-page="versions">Versions</button>
+          <button class="nav-item" data-page="settings">Settings</button>
+          <button class="nav-item" data-page="accounts">Accounts</button>
+        </nav>
+        <div class="titlebar-right">
+          <div class="server-status" id="server-status" aria-live="polite">
+            <span class="status-dot"></span>
+            <span class="status-address">COZY.PLAYSMP.XYZ</span>
+            <span class="status-divider">•</span>
+            <span class="status-copy">CHECKING</span>
+          </div>
+          <button class="account-pill header-account" id="account-shortcut" aria-label="Choose player account">
+            <span class="avatar-frame"><img id="player-avatar" alt="" src="https://mc-heads.net/avatar/Steve/32"></span>
+            <span class="account-pill-copy"><small>PLAYING AS</small><strong id="dock-username">Steve</strong></span>
+          </button>
+          <div class="window-controls">
+            <button class="window-control minimize" id="minimize-window" aria-label="Minimize window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <button class="window-control close" id="close-window" aria-label="Close window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <main class="content">
+          <section class="page home-page active" id="page-home">
+            <div class="hero-scene" aria-hidden="true">
+              <div class="scene-sky"></div>
+              <div class="scene-sun"></div>
+              <div class="scene-ridge ridge-back"></div>
+              <div class="scene-ridge ridge-mid"></div>
+              <div class="scene-ridge ridge-front"></div>
+              <div class="scene-pines"></div>
+              <div class="scene-vignette"></div>
+              <div class="scene-grain"></div>
+            </div>
+
+            <div class="home-content">
+              <div class="hero-copy">
+                <h1>Cozy<br><em>SMP</em></h1>
+                <p class="hero-description"><span id="home-version-label">FABRIC · MINECRAFT 26.3</span> &nbsp;·&nbsp; Your next adventure is one click away.</p>
+                <div class="launch-dock" id="launch-dock">
+                  <div class="launch-control">
+                    <button class="launch-button" id="launch-button">
+                      <span class="launch-button-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6 3.5 9 5.5-9 5.5z"/></svg></span>
+                      <span class="launch-button-label">PLAY COZY SMP</span>
+                      <span class="launch-button-key">↵</span>
+                    </button>
+                    <label class="version-select-wrap" for="version-select">
+                      <span class="version-mark"></span>
+                      <select id="version-select" aria-label="Minecraft version">
+                        <option value="26.3">Fabric 26.3</option>
+                        <option value="1.21.11">Fabric 1.21.11</option>
+                      </select>
+                      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </label>
+                  </div>
+                  <button class="home-settings-button" id="home-settings-button" type="button" data-page="settings" aria-label="Open settings" title="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .8v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.8l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.8-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .8-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.8v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .8l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .8 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.8 3Z"/></svg>
+                  </button>
+                </div>
+                <div class="launch-progress hidden" id="launch-progress" aria-live="polite">
+                  <div class="progress-topline"><span id="progress-status">Getting things ready...</span><span id="progress-percent">0%</span></div>
+                  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                  <button class="progress-skip hidden" id="progress-skip" title="Trust existing files for this launch">SKIP CHECKS</button>
+                  <button class="progress-cancel" id="progress-cancel">CANCEL</button>
+                </div>
+              </div>
+              <div class="home-bottom">
+                <div class="quick-play-heading"><span>RECENT PROFILES</span><span>YOUR COZY CLIENT SETUPS</span></div>
+                <div class="news-strip">
+                  <button class="news-card active" type="button" data-version="26.3" aria-pressed="true">
+                    <span class="recent-card-image recent-card-image-current"></span>
+                    <span class="news-text"><span class="news-label">FABRIC PROFILE <i></i> CURRENT</span><strong>Minecraft 26.3</strong></span>
+                    <svg class="news-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+                  </button>
+                  <button class="news-card" type="button" data-version="1.21.11" aria-pressed="false">
+                    <span class="recent-card-image recent-card-image-stable"></span>
+                    <span class="news-text"><span class="news-label">FABRIC PROFILE <i></i> STABLE</span><strong>Minecraft 1.21.11</strong></span>
+                    <svg class="news-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+                  </button>
+                </div>
+
+                <div class="dock-footnote"><span class="lock-icon"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="6" width="8" height="6" rx="1"/><path d="M5 6V4a2 2 0 1 1 4 0v2"/></svg></span> YOUR FILES STAY ON YOUR DEVICE <span class="footnote-divider"></span> <span id="game-directory-label">.COZYCLIENT</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page versions-page" id="page-versions">
+            <div class="page-heading">
+              <span class="eyebrow"><span class="eyebrow-line"></span> YOUR GAME PROFILES</span>
+              <h2>Versions<span>.</span></h2>
+              <p>Choose a Fabric profile to make your active Cozy SMP setup.</p>
+            </div>
+            <div class="versions-grid">
+              <button class="version-card active" type="button" data-version="26.3" aria-pressed="true">
+                <span class="version-card-art"></span>
+                <span class="version-card-copy">
+                  <small>FABRIC PROFILE</small>
+                  <strong>Minecraft 26.3</strong>
+                  <span>Current release</span>
+                </span>
+                <span class="version-selected">SELECTED</span>
+              </button>
+              <button class="version-card" type="button" data-version="1.21.11" aria-pressed="false">
+                <span class="version-card-art"></span>
+                <span class="version-card-copy">
+                  <small>FABRIC PROFILE</small>
+                  <strong>Minecraft 1.21.11</strong>
+                  <span>Stable release</span>
+                </span>
+                <span class="version-selected">SELECT</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="page settings-page" id="page-settings">
+            <div class="page-heading">
+              <span class="eyebrow"><span class="eyebrow-line"></span> MAKE IT YOURS</span>
+              <h2>Settings<span>.</span></h2>
+              <p>Fine-tune your Cozy Client experience.</p>
+            </div>
+            <div class="settings-grid">
+              <section class="settings-card memory-card">
+                <div class="card-heading"><div><span class="card-kicker">PERFORMANCE</span><h3>Memory allocation</h3></div><div class="memory-value"><span id="ram-value">2048</span><small>MB</small></div></div>
+                <p class="setting-description">Give Minecraft a little more room to breathe.</p>
+                <input class="ram-slider" id="ram-slider" type="range" min="1024" max="8192" step="256" value="2048" aria-label="Memory allocation in megabytes">
+                <div class="slider-ends"><span>1 GB</span><span>8 GB</span></div>
+              </section>
+              <section class="settings-card toggle-card">
+                <div class="setting-copy"><span class="card-kicker">AFTER LAUNCH</span><h3>Hide launcher while playing</h3><p class="setting-description">Bring Cozy Client back when Minecraft closes.</p></div>
+                <label class="switch"><input id="hide-on-launch" type="checkbox" checked><span class="switch-track"></span></label>
+              </section>
+              <section class="settings-card jvm-card">
+                <div class="card-heading"><div><span class="card-kicker">ADVANCED</span><h3>JVM arguments</h3></div><span class="optional-chip">OPTIONAL</span></div>
+                <p class="setting-description">Extra Java options, separated by spaces.</p>
+                <input class="text-field" id="jvm-args" type="text" spellcheck="false" placeholder="-XX:+UseG1GC">
+              </section>
+              <section class="settings-card directory-card">
+                <div><span class="card-kicker">GAME FILES</span><h3>Installation folder</h3><p class="setting-description directory-path" id="settings-directory">Loading folder...</p></div>
+                <button class="subtle-button" id="open-directory">OPEN FOLDER <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 6 10"/><path d="M11 9v4H3V5h4"/></svg></button>
+              </section>
+            </div>
+            <div class="settings-save-state" id="settings-save-state" aria-live="polite">SETTINGS SAVED</div>
+          </section>
+
+          <section class="page accounts-page" id="page-accounts">
+            <div class="page-heading">
+              <span class="eyebrow"><span class="eyebrow-line"></span> YOUR PLAYER IDENTITY</span>
+              <h2>Accounts<span>.</span></h2>
+              <p>Choose who you'll be in the world.</p>
+            </div>
+            <div class="accounts-layout">
+              <div class="account-preview">
+                <div class="preview-glow"></div>
+                <img id="account-avatar" alt="Player skin" src="https://mc-heads.net/avatar/Steve/128">
+                <span class="preview-label">CURRENT PLAYER</span>
+                <strong id="account-preview-name">Steve</strong>
+                <span class="preview-mode" id="account-preview-mode">OFFLINE ACCOUNT</span>
+              </div>
+              <div class="account-options">
+                <article class="settings-card offline-card">
+                  <div class="account-option-heading"><span class="account-option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><div><span class="card-kicker">LOCAL PROFILE</span><h3>Offline username</h3></div><span class="selected-tag" id="offline-selected">ACTIVE</span></div>
+                  <p class="setting-description">A name just for this device. No sign-in needed.</p>
+                  <div class="username-row"><input class="text-field" id="username-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name"><button class="subtle-button" id="save-username">SAVE</button></div>
+                </article>
+                <article class="settings-card microsoft-card">
+                  <div class="account-option-heading"><span class="account-option-icon microsoft-icon">M</span><div><span class="card-kicker">MICROSOFT ACCOUNT</span><h3>Sign in to Minecraft</h3></div><span class="selected-tag muted-tag" id="microsoft-selected">NOT CONNECTED</span></div>
+                  <p class="setting-description">Use your Java Edition account. Requires launcher sign-in setup.</p>
+                  <button class="microsoft-button" id="microsoft-login"><span class="microsoft-window"><i></i><i></i><i></i><i></i></span> CONTINUE WITH MICROSOFT <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></button>
+                </article>
+                <div class="account-notice" id="account-notice" aria-live="polite"><span class="notice-mark">i</span><span>Offline profiles work immediately. Microsoft sign-in needs an app registration ID from your launcher provider.</span></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
